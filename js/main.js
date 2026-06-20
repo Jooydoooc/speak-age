@@ -309,8 +309,15 @@ function initSpace() {
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
 
-    // Cluster glow — faint purple
-    ctx.fillStyle = 'rgba(168,85,247,0.4)';
+    // Theme-aware: dark hero uses bright stars, light hero uses faint specks
+    const root = document.documentElement;
+    const isDark = root.classList.contains('dark') ||
+      (!root.classList.contains('light') &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const starColor = isDark ? '#fafafa' : 'rgba(120,120,130,0.6)';
+
+    // Cluster glow — faint amber
+    ctx.fillStyle = 'rgba(245,158,11,0.4)';
     cluster.forEach(s => {
       ctx.globalAlpha = s.a;
       ctx.beginPath();
@@ -324,7 +331,7 @@ function initSpace() {
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(-0.35);
-    ctx.strokeStyle = 'rgba(168,85,247,0.3)';
+    ctx.strokeStyle = 'rgba(245,158,11,0.3)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.ellipse(0, 0, 95, 22, 0, 0, Math.PI * 2);
@@ -332,7 +339,7 @@ function initSpace() {
     ctx.restore();
 
     // Top-right planet (110px circle, opacity 0.55)
-    ctx.fillStyle = 'rgba(76,29,149,0.55)';
+    ctx.fillStyle = 'rgba(180,83,9,0.55)';
     ctx.beginPath();
     ctx.arc(px, py, 55, 0, Math.PI * 2);
     ctx.fill();
@@ -344,7 +351,7 @@ function initSpace() {
 
     // Bottom-left small planet (44px circle, opacity 0.4)
     const bx = 80, by = h - 70;
-    ctx.fillStyle = 'rgba(109,40,217,0.4)';
+    ctx.fillStyle = 'rgba(217,119,6,0.4)';
     ctx.beginPath();
     ctx.arc(bx, by, 22, 0, Math.PI * 2);
     ctx.fill();
@@ -353,7 +360,7 @@ function initSpace() {
     stars.forEach(s => {
       const tw = 0.5 + 0.5 * Math.sin(t * s.s + s.p);
       ctx.globalAlpha = s.a * tw;
-      ctx.fillStyle = '#fafafa';
+      ctx.fillStyle = starColor;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
